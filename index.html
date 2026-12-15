@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moore's Law | Beyond Limits</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#080019;color:white;line-height:1.7;
+}
+nav{
+position:sticky;top:0;z-index:20;
+display:flex;justify-content:space-between;align-items:center;
+padding:16px 6%;background:#10002bee;
+border-bottom:1px solid #ffffff25;
+}
+.logo{font-size:21px;font-weight:bold;color:#00f5ff}
+nav a{color:white;text-decoration:none;margin:0 7px;font-size:12px}
+nav a:hover{color:#00f5ff}
+.hero{
+min-height:570px;padding:110px 20px 80px;
+text-align:center;display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+background:radial-gradient(ellipse at center,#32106a,#080019 70%);
+}
+.tag{color:#ff4dcb;letter-spacing:4px;font-size:12px}
+h1{font-size:52px;line-height:1.2;margin:20px 0}
+h1 span{color:#00f5ff;text-shadow:0 0 25px #00f5ff}
+.intro{max-width:680px;color:#d8d5ff;font-size:17px}
+.btn{
+display:inline-block;margin-top:30px;padding:13px 30px;
+background:linear-gradient(90deg,#7b2ff7,#00c6ff);
+border-radius:30px;color:white;text-decoration:none;font-weight:bold;
+}
+.section{padding:70px 20px;text-align:center}
+.section-title{font-size:30px;color:#ff4dcb;margin-bottom:12px}
+.subtitle{max-width:720px;margin:0 auto 35px;color:#c9c2e8}
+.card{
+max-width:850px;margin:22px auto;padding:27px;
+text-align:left;background:#ffffff0d;
+border:1px solid #8b5cf6;border-radius:18px;
+transition:.3s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 22px #7b2ff755}
+.card h3{color:#00f5ff;margin-bottom:10px}
+.card p{color:#e0d7ff}
+.grid{
+max-width:900px;margin:auto;
+display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+}
+.stat{
+padding:25px;border-radius:18px;
+background:#ffffff10;border:1px solid #00c6ff55;
+}
+.stat strong{display:block;font-size:27px;color:#00f5ff}
+.stat span{font-size:13px;color:#d8d5ff}
+.timeline{max-width:800px;margin:auto}
+.event{
+text-align:left;padding:23px;margin:20px 0;
+border-left:4px solid #00f5ff;
+background:#ffffff10;border-radius:12px;
+}
+.event h3{color:#00f5ff}
+.chart{
+max-width:800px;margin:25px auto;padding:25px;
+background:#ffffff10;border:1px solid #8b5cf6;border-radius:18px;
+}
+.chart-row{display:flex;align-items:center;gap:10px;margin:15px 0}
+.chart-label{width:65px;color:#00f5ff;text-align:left;font-size:13px}
+.bar-bg{flex:1;height:19px;background:#ffffff18;border-radius:20px;overflow:hidden}
+.bar{
+height:100%;border-radius:20px;
+background:linear-gradient(90deg,#7b2ff7,#00f5ff);
+transition:width .4s;
+}
+.control{
+max-width:700px;margin:25px auto;padding:25px;
+background:#ffffff10;border:1px solid #8b5cf6;border-radius:18px;
+}
+input[type=range]{width:100%;accent-color:#00f5ff;margin:20px 0}
+.result{font-size:28px;color:#00f5ff;font-weight:bold}
+.small{font-size:12px;color:#aaa}
+.team{
+max-width:950px;margin:auto;
+display:grid;grid-template-columns:repeat(2,1fr);gap:15px;
+}
+.member{
+padding:23px;background:#ffffff10;
+border:1px solid #8b5cf6;border-radius:15px;
+}
+.member h3{color:#00f5ff;font-size:16px}
+.member span{font-size:12px;color:#c8c2e8}
+.source a{color:#00f5ff;text-decoration:none}
+.source a:hover{text-decoration:underline}
+footer{text-align:center;padding:35px;color:#aaa;border-top:1px solid #ffffff25}
+.reveal{animation:show 1s ease both}
+@keyframes show{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:650px){
+h1{font-size:38px}
+nav{flex-direction:column;gap:10px}
+nav div:last-child{display:flex;flex-wrap:wrap;justify-content:center}
+nav a{margin:3px}
+.grid,.team{grid-template-columns:1fr 1fr}
+.section-title{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">MOORE'S LAW</div>
+<div>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#history">History</a>
+<a href="#science">Science</a>
+<a href="#future">Future</a>
+<a href="#team">Team</a>
+</div>
+</nav>
+
+<header class="hero reveal" id="home">
+<div class="tag">ENGINEERING • TECHNOLOGY • INNOVATION</div>
+<h1>BEYOND<br><span>MOORE'S LAW</span></h1>
+<p class="intro">
+Explore the observation that transformed the semiconductor
+industry and influenced the evolution of modern computing.
+</p>
+<a class="btn" href="#about">Discover The Story</a>
+</header>
+
+<section class="section" id="about">
+<h2 class="section-title">What Is Moore's Law?</h2>
+<p class="subtitle">A prediction that helped shape the modern digital world.</p>
+
+<div class="card">
+<h3>The Main Concept</h3>
+<p>
+Moore's Law is an observation made by Gordon Moore in 1965.
+It described the rapid increase in the number of components
+on integrated circuits over time. In 1975, Moore revised
+his expectation to approximately doubling every two years.
+</p>
+</div>
+
+<div class="grid">
+<div class="stat"><strong>1965</strong><span>Original observation</span></div>
+<div class="stat"><strong>~2 Years</strong><span>Commonly cited doubling period</span></div>
+</div>
+</section>
+
+<section class="section" id="history">
+<h2 class="section-title">The History</h2>
+<p class="subtitle">Important milestones in the development of Moore's Law.</p>
+
+<div class="timeline">
+<div class="event">
+<h3>1965 — The Beginning</h3>
+<p>Gordon Moore published "Cramming More Components onto Integrated Circuits", describing the growth of integrated circuit complexity.</p>
+</div>
+<div class="event">
+<h3>1975 — A Revised Prediction</h3>
+<p>Moore revised the expected rate of growth to approximately a doubling every two years.</p>
+</div>
+<div class="event">
+<h3>Modern Era — New Challenges</h3>
+<p>Chip designers continue to innovate as physical and economic challenges make further progress more complex.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="science">
+<h2 class="section-title">The Science Behind It</h2>
+<p class="subtitle">Understanding the tiny components inside modern electronics.</p>
+
+<div class="card">
+<h3>01. The Transistor</h3>
+<p>A transistor is a semiconductor device used to control or amplify electrical signals. Modern processors contain billions of transistors.</p>
+</div>
+
+<div class="card">
+<h3>02. Integrated Circuits</h3>
+<p>An integrated circuit is a small chip containing interconnected electronic components, including transistors.</p>
+</div>
+
+<div class="card">
+<h3>03. Semiconductor Materials</h3>
+<p>Semiconductors, especially silicon, are materials whose electrical properties can be controlled. They are fundamental to modern electronic devices.</p>
+</div>
+
+<div class="card">
+<h3>04. Why More Transistors?</h3>
+<p>More transistors can enable additional functions and more complex designs. However, transistor count alone does not determine processor speed or overall performance.</p>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">Exponential Growth</h2>
+<p class="subtitle">A mathematical explanation of repeated doubling.</p>
+
+<div class="card">
+<h3>The Mathematical Formula</h3>
+<p style="font-size:25px;text-align:center;color:#00f5ff;margin:15px">
+N = N₀ × 2ⁿ
+</p>
+<p>N₀ represents the starting quantity, and n represents the number of doubling periods.</p>
+</div>
+
+<div class="control">
+<h3>Try The Growth Simulator</h3>
+<input type="range" id="period" min="0" max="10" value="4" oninput="updateChart()">
+<p>Doubling periods: <strong id="periodText">4</strong></p>
+<div class="result" id="result">16×</div>
+<p class="small">Starting quantity = 1</p>
+<div class="chart" id="chart"></div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-title">The Challenges</h2>
+<p class="subtitle">Why does making smaller chips become increasingly difficult?</p>
+
+<div class="card">
+<h3>Physical Limitations</h3>
+<p>At very small dimensions, quantum effects such as tunneling can affect transistor behavior.</p>
+</div>
+<div class="card">
+<h3>Heat & Energy</h3>
+<p>Power consumption and heat management are important challenges in advanced chip design.</p>
+</div>
+<div class="card">
+<h3>Manufacturing Complexity</h3>
+<p>Advanced semiconductor manufacturing requires sophisticated equipment, precise processes, and extensive research.</p>
+</div>
+<div class="card">
+<h3>Economic Costs</h3>
+<p>Developing and building advanced manufacturing facilities requires major investment.</p>
+</div>
+</section>
+
+<section class="section" id="future">
+<h2 class="section-title">The Future Of Computing</h2>
+
+<div class="card">
+<h3>New Materials</h3>
+<p>Researchers investigate new semiconductor materials and structures to improve electronic devices.</p>
+</div>
+<div class="card">
+<h3>3D Integration</h3>
+<p>Three-dimensional integration connects chip layers or components to increase functionality and improve communication between them.</p>
+</div>
+<div class="card">
+<h3>Chiplet Architecture</h3>
+<p>Chiplet designs combine smaller specialized silicon components into a larger system.</p>
+</div>
+<div class="card">
+<h3>Beyond Moore's Law</h3>
+<p>Future computing progress will depend not only on transistor density, but also on architecture, software, specialized processors, and energy efficiency.</p>
+</div>
+</section>
+
+<section class="section" id="team">
+<h2 class="section-title">Meet Our Team</h2>
+<p class="subtitle">The students behind this research project.</p>
+
+<div class="team">
+<div class="member"><h3>Omar Taha Fayed Abdelsalam</h3><span>Research Team</span></div>
+<div class="member"><h3>Ibrahim Ayman Ibrahim Abouelazm</h3><span>Research Team</span></div>
+<div class="member"><h3>Kareem Hassan Nabil Mohamed</h3><span>Research Team</span></div>
+<div class="member"><h3>Mohannad Fouad Abdelhakim Abdelkhaleq</h3><span>Research Team</span></div>
+<div class="member"><h3>Mohamed Amr Mohamed Mahmoud</h3><span>Research Team</span></div>
+</div>
+</section>
+
+<section class="section" id="references">
+<h2 class="section-title">References & Sources</h2>
+<p class="subtitle">Explore original and educational scientific sources.</p>
+
+<div class="card source">
+<h3>01. Gordon Moore's Original Paper</h3>
+<p>Cramming More Components onto Integrated Circuits (1965).</p>
+<a href="https://download.intel.com/newsroom/2023/manufacturing/moores-law-electronics.pdf" target="_blank">Read Original Paper ↗</a>
+</div>
+
+<div class="card source">
+<h3>02. Intel — Moore's Law</h3>
+<p>History, explanation, and development of Moore's Law.</p>
+<a href="https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.html" target="_blank">Visit Intel ↗</a>
+</div>
+
+<div class="card source">
+<h3>03. Computer History Museum</h3>
+<p>Historical background and important milestones.</p>
+<a href="https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/" target="_blank">Explore the Museum ↗</a>
+</div>
+
+<div class="card source">
+<h3>04. IEEE</h3>
+<p>Academic publication about Moore's original article.</p>
+<a href="https://ieeexplore.ieee.org/abstract/document/4785860" target="_blank">Explore IEEE ↗</a>
+</div>
+</section>
+
+<footer>
+<h3 style="color:#00f5ff">BEYOND MOORE'S LAW</h3>
+<p>Engineering & Computer Science Research Project</p>
+<p>Designed by our student team</p>
+<p>2026</p>
+</footer>
+
+<script>
+function updateChart(){
+let n=Number(document.getElementById("period").value);
+let total=Math.pow(2,n);
+
+document.getElementById("periodText").textContent=n;
+document.getElementById("result").textContent=total.toLocaleString()+"×";
+
+let chart=document.getElementById("chart");
+chart.innerHTML="";
+
+for(let i=0;i<=n;i++){
+let value=Math.pow(2,i);
+let width=(value/total)*100;
+
+chart.innerHTML+=`
+<div class="chart-row">
+<span class="chart-label">Step ${i}</span>
+<div class="bar-bg">
+<div class="bar" style="width:${width}%"></div>
+</div>
+<span>${value}×</span>
+</div>`;
+}
+}
+updateChart();
+</script>
+
+</body>
+</html>
