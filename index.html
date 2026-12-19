@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore Moore's Law: the history, science, impact, limits, and future of computing power through interactive visual experiences.">
+<meta name="theme-color" content="#070b18">
+<title>Moore's Law | The Engine Behind the Digital Age</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#070b18;--panel:#10172a;--panel2:#0c1222;--text:#f2f6ff;--muted:#9ca9c6;--cyan:#62f5ff;--blue:#6c8cff;--violet:#a879ff;--pink:#ff6bd6;--line:rgba(154,183,255,.15);--glow:0 0 40px rgba(98,245,255,.12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.65}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 15% 15%,rgba(55,90,190,.18),transparent 35%),radial-gradient(ellipse at 85% 40%,rgba(134,57,190,.13),transparent 32%),linear-gradient(180deg,#070b18,#090e1d 60%,#070b18)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1160px,92%);margin:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,11,24,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.navinner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-1px;display:flex;align-items:center;gap:10px;font-size:1.1rem}
+.brandmark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101d;font-weight:900;box-shadow:0 0 22px #62f5ff55}
+.links{display:flex;align-items:center;gap:22px;color:#bac5dc;font-size:.85rem}
+.links a:hover{color:var(--cyan)}
+.navactions{display:flex;align-items:center;gap:10px}
+.lang,.menuBtn{border:1px solid var(--line);background:#121a2e;color:var(--text);padding:9px 13px;border-radius:12px;font-weight:700}
+.menuBtn{display:none}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:38px;padding:125px 0 70px;position:relative}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:8px 13px;border:1px solid #62f5ff35;border-radius:99px;background:#62f5ff0b}
+.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.12;letter-spacing:-1.2px}
+h1{font-size:clamp(2.8rem,6vw,5.5rem);margin:22px 0}
+.gradient{background:linear-gradient(100deg,#fff 5%,var(--cyan) 42%,#a98bff 76%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b2bfd9;font-size:1.08rem;max-width:620px}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin:30px 0}
+.btn{padding:13px 19px;border-radius:14px;font-weight:800;border:1px solid transparent;display:inline-flex;align-items:center;gap:10px;transition:.25s}
+.primary{background:linear-gradient(110deg,var(--cyan),#9d9cff);color:#07101c;box-shadow:0 8px 30px #62f5ff26}
+.primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #62f5ff4d}
+.secondary{border-color:var(--line);background:#ffffff08;color:#e8efff}
+.secondary:hover{border-color:#62f5ff77;transform:translateY(-3px)}
+.heroMeta{display:flex;gap:25px;flex-wrap:wrap;color:#8290ad;font-size:.8rem;margin-top:25px}
+.heroMeta b{color:#dce7ff}
+.chipstage{min-height:440px;display:grid;place-items:center;position:relative;isolation:isolate}
+.orbit{position:absolute;width:420px;height:420px;border:1px solid #62f5ff27;border-radius:50%;transform:rotate(-28deg);box-shadow:inset 0 0 40px #62f5ff08}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #a879ff35;border-radius:50%;inset:35px;transform:rotate(45deg)}
+.orbit:after{inset:78px;border-color:#62f5ff28}
+.chip{width:260px;height:260px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#1a2b4b,#0a1020 70%);border:1px solid #62f5ff7a;border-radius:35px;box-shadow:0 0 65px #62f5ff1a,inset 0 0 35px #6c8cff19;transform:rotate(-8deg)}
+.chip:before{content:"";position:absolute;inset:18px;border:1px solid #a879ff55;border-radius:23px;background:repeating-linear-gradient(90deg,transparent 0 15px,#62f5ff0b 15px 16px),repeating-linear-gradient(0deg,transparent 0 15px,#62f5ff0b 15px 16px)}
+.chip:after{content:"";position:absolute;inset:-16px;border-radius:40px;background:linear-gradient(90deg,transparent 8%,#62f5ff66 8% 10%,transparent 10% 20%,#62f5ff66 20% 22%,transparent 22% 32%,#62f5ff66 32% 34%,transparent 34% 44%,#62f5ff66 44% 46%,transparent 46% 56%,#62f5ff66 56% 58%,transparent 58% 68%,#62f5ff66 68% 70%,transparent 70% 80%,#62f5ff66 80% 82%,transparent 82%);z-index:-1;filter:drop-shadow(0 0 7px #62f5ff)}
+.chipcore{text-align:center;z-index:1;transform:rotate(8deg)}
+.chipcore .micro{font-size:.65rem;letter-spacing:3px;color:var(--cyan);font-weight:800}
+.chipcore strong{display:block;font-family:"Space Grotesk";font-size:2.4rem;line-height:1.1;margin:10px 0}
+.chipcore span{font-size:.8rem;color:#9ca9c6}
+.floatlabel{position:absolute;border:1px solid var(--line);background:#10182acc;backdrop-filter:blur(12px);border-radius:14px;padding:12px 16px;font-size:.8rem;box-shadow:var(--glow)}
+.floatlabel b{display:block;color:var(--cyan);font-size:1rem}
+.f1{top:55px;right:0}.f2{bottom:65px;left:0}.f3{bottom:5px;right:35px}
+section{padding:100px 0;position:relative}
+.sectionhead{max-width:720px;margin-bottom:45px}
+.kicker{font-size:.72rem;font-weight:900;letter-spacing:2.5px;color:var(--violet);text-transform:uppercase;margin-bottom:13px}
+.sectionhead h2{font-size:clamp(2rem,4.5vw,3.5rem);margin-bottom:17px}
+.sectionhead p{color:var(--muted);font-size:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#121b31d9,#0c1222e8);border:1px solid var(--line);border-radius:22px;padding:25px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:#62f5ff55;box-shadow:var(--glow)}
+.card:before{content:"";position:absolute;width:150px;height:150px;right:-70px;top:-70px;background:radial-gradient(circle,#a879ff14,transparent 70%)}
+.iconbox{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#62f5ff22,#a879ff22);border:1px solid #62f5ff26;display:grid;place-items:center;font-size:1.35rem;margin-bottom:20px}
+.card h3{font-size:1.22rem;margin-bottom:12px}
+.card p{color:var(--muted);font-size:.91rem}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.timecard{padding:24px 20px;border-top:2px solid var(--cyan);background:linear-gradient(180deg,#62f5ff0b,transparent);border-radius:0 0 18px 18px}
+.timecard .year{font-family:"Space Grotesk";font-size:1.5rem;color:var(--cyan);font-weight:700}
+.timecard h3{font-size:1.08rem;margin:10px 0}
+.timecard p{font-size:.86rem;color:var(--muted)}
+.lab{display:grid;grid-template-columns:.85fr 1.15fr;gap:25px;align-items:stretch}
+.labbox{border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,#121b31,#0b1120);padding:30px}
+.labbox h3{font-size:1.5rem;margin-bottom:12px}
+.labbox p{color:var(--muted);margin-bottom:22px}
+label{display:block;font-size:.85rem;color:#cbd7f0;margin:16px 0 7px}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.value{color:var(--cyan);font-weight:800}
+.result{padding:20px;border:1px solid #62f5ff35;background:#62f5ff0b;border-radius:17px;margin-top:23px}
+.result small{color:var(--muted);display:block}
+.result strong{font-family:"Space Grotesk";font-size:2rem;color:var(--cyan);display:block}
+.chart{height:270px;display:flex;align-items:end;gap:8px;padding:20px 8px 25px;border-bottom:1px solid var(--line);position:relative}
+.bar{flex:1;min-width:4px;border-radius:7px 7px 0 0;background:linear-gradient(0deg,#6c8cff,#62f5ff);box-shadow:0 0 15px #62f5ff22;position:relative;transition:height .5s}
+.bar:nth-child(3n){background:linear-gradient(0deg,#a879ff,#ff6bd6)}
+.chartlabels{display:flex;justify-content:space-between;color:#8592ae;font-size:.75rem;margin-top:10px}
+.note{color:#8592ae;font-size:.8rem;margin-top:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feature{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.feature:last-child{border:0}
+.feature .iconbox{flex-shrink:0;margin:0}
+.feature h3{font-size:1.05rem;margin-bottom:7px}
+.feature p{color:var(--muted);font-size:.9rem}
+.quote{font-family:"Space Grotesk";font-size:clamp(1.4rem,3vw,2.4rem);line-height:1.3;padding:40px;border:1px solid #a879ff35;background:linear-gradient(130deg,#a879ff0c,#62f5ff08);border-radius:25px}
+.quote span{color:var(--cyan)}
+.faq{max-width:850px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary:after{content:"+";color:var(--cyan);font-size:1.3rem}
+details[open] summary:after{content:"−"}
+details p{color:var(--muted);padding-top:13px}
+.teamgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.member{padding:22px 16px;text-align:center;border-radius:20px;background:#10172a;border:1px solid var(--line)}
+.avatar{width:58px;height:58px;margin:0 auto 15px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#07101c;font-weight:900;font-size:1.2rem}
+.member h3{font-size:.95rem;letter-spacing:0;margin-bottom:8px}
+.member p{color:var(--muted);font-size:.76rem}
+.member.creator{border-color:#62f5ff65;box-shadow:0 0 25px #62f5ff0b}
+.creatorTag{font-size:.65rem;color:var(--cyan);font-weight:900;letter-spacing:1px;margin-bottom:7px}
+footer{padding:45px 0;border-top:1px solid var(--line);color:#8b98b5}
+.footinner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.backtop{position:fixed;bottom:20px;right:20px;width:45px;height:45px;border:1px solid var(--line);background:#10172add;color:var(--cyan);border-radius:14px;z-index:50;display:grid;place-items:center}
+[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .brand,[dir=rtl] .chipcore strong{font-family:Tahoma,Arial,sans-serif;letter-spacing:0}
+[dir=rtl] .links{direction:rtl}
+[dir=rtl] .f1{right:auto;left:0}
+[dir=rtl] .f2{left:auto;right:0}
+[dir=rtl] .f3{right:auto;left:35px}
+[dir=rtl] .backtop{right:auto;left:20px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center;padding-top:125px}.lead{margin:auto}.actions,.heroMeta{justify-content:center}.chipstage{min-height:390px}.orbit{width:340px;height:340px}.chip{width:215px;height:215px}.grid3{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.lab{grid-template-columns:1fr}.teamgrid{grid-template-columns:repeat(3,1fr)}.links{gap:12px}}
+@media(max-width:650px){.navinner{height:65px}.links{display:none;position:absolute;top:65px;left:0;right:0;background:#0b1120;padding:22px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menuBtn{display:block}.hero{padding-top:105px}.grid3,.timeline,.split{grid-template-columns:1fr}.chipstage{min-height:330px}.orbit{width:285px;height:285px}.chip{width:180px;height:180px;border-radius:25px}.chipcore strong{font-size:1.8rem}.floatlabel{font-size:.7rem;padding:9px 11px}.f1{top:22px}.f2{bottom:30px}.f3{bottom:0;right:5px}section{padding:75px 0}.labbox{padding:22px}.teamgrid{grid-template-columns:1fr 1fr}.quote{padding:25px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap navinner">
+<a class="brand" href="#home"><span class="brandmark">M</span> MOORE<span class="gradient">.LAB</span></a>
+<div class="links" id="navlinks"><a href="#concept" data-en="The Concept" data-ar="الفكرة">The Concept</a><a href="#timeline" data-en="History" data-ar="التاريخ">History</a><a href="#simulator" data-en="Simulator" data-ar="المحاكاة">Simulator</a><a href="#impact" data-en="Impact" data-ar="التأثير">Impact</a><a href="#future" data-en="The Future" data-ar="المستقبل">The Future</a><a href="#team" data-en="Our Team" data-ar="فريقنا">Our Team</a></div>
+<div class="navactions"><button class="lang" id="langBtn" aria-label="Switch language">عربي</button><button class="menuBtn" id="menuBtn" aria-label="Open navigation">☰</button></div>
+</div></nav>
+<main>
+<section class="wrap hero" id="home">
+<div><div class="eyebrow"><span class="dot"></span><span data-en="A tiny chip. A massive revolution." data-ar="شريحة صغيرة.. ثورة هائلة">A tiny chip. A massive revolution.</span></div>
+<h1 data-en-html="The law that powered <span class='gradient'>the digital age.</span>" data-ar-html="القانون الذي أطلق <span class='gradient'>العصر الرقمي.</span>">The law that powered <span class="gradient">the digital age.</span></h1>
+<p class="lead" data-en="What happens when the number of transistors on a chip keeps growing exponentially? Discover the idea, the history, and the extraordinary impact of Moore's Law — and explore what comes next." data-ar="ماذا يحدث عندما يستمر عدد الترانزستورات على الشريحة في النمو بشكل أُسّي؟ اكتشف فكرة قانون مور وتاريخه وتأثيره الاستثنائي، واستكشف ما الذي قد يأتي بعده.">What happens when the number of transistors on a chip keeps growing exponentially? Discover the idea, the history, and the extraordinary impact of Moore's Law — and explore what comes next.</p>
+<div class="actions"><a class="btn primary" href="#concept" data-en="Explore the idea →" data-ar="اكتشف الفكرة ←">Explore the idea →</a><a class="btn secondary" href="#simulator" data-en="Try the simulator ↗" data-ar="جرّب المحاكاة ↗">Try the simulator ↗</a></div>
+<div class="heroMeta"><span> <b>1965</b> <span data-en="The original insight" data-ar="الفكرة الأولى">The original insight</span></span><span><b>Exponential</b> <span data-en="Growth, not addition" data-ar="نمو وليس مجرد زيادة">Growth, not addition</span></span><span><b>∞</b> <span data-en="A changing future" data-ar="مستقبل متغير">A changing future</span></span></div></div>
+<div class="chipstage" aria-label="Stylized glowing microchip illustration"><div class="orbit"></div><div class="chip"><div class="chipcore"><div class="micro">SILICON / 01</div><strong>MOORE</strong><span data-en="More power. Smaller space." data-ar="قوة أكبر. مساحة أصغر.">More power. Smaller space.</span></div></div><div class="floatlabel f1"><b>2×</b><span data-en="Transistor density" data-ar="كثافة الترانزستورات">Transistor density</span></div><div class="floatlabel f2"><b>∞ / ?</b><span data-en="The next frontier" data-ar="الحد التالي">The next frontier</span></div><div class="floatlabel f3"><b>1965 → NOW</b><span data-en="A silicon revolution" data-ar="ثورة السيليكون">A silicon revolution</span></div></div>
+</section>
+<section id="concept"><div class="wrap"><div class="sectionhead"><div class="kicker" data-en="01 / THE CONCEPT" data-ar="٠١ / الفكرة">01 / THE CONCEPT</div><h2 data-en-html="A prediction that became <span class='gradient'>a roadmap.</span>" data-ar-html="توقع أصبح <span class='gradient'>خريطة طريق.</span>">A prediction that became <span class="gradient">a roadmap.</span></h2><p data-en="Moore's Law is an observation about the evolution of integrated circuits. Gordon Moore noticed that the number of components placed on a chip was increasing rapidly, and predicted that this trend would continue." data-ar="قانون مور هو ملاحظة حول تطور الدوائر المتكاملة. لاحظ جوردون مور أن عدد المكونات التي يمكن وضعها على الشريحة يزداد بسرعة، وتوقع استمرار هذا الاتجاه.">Moore's Law is an observation about the evolution of integrated circuits. Gordon Moore noticed that the number of components placed on a chip was increasing rapidly, and predicted that this trend would continue.</p></div>
+<div class="grid3"><article class="card"><div class="iconbox">◈</div><h3 data-en="More transistors" data-ar="ترانزستورات أكثر">More transistors</h3><p data-en="A transistor is a tiny electronic switch. Packing more of them into a chip can enable more complex and capable circuits." data-ar="الترانزستور مفتاح إلكتروني بالغ الصغر. وضع عدد أكبر منه داخل الشريحة يتيح بناء دوائر أكثر تعقيدًا وقدرة.">A transistor is a tiny electronic switch. Packing more of them into a chip can enable more complex and capable circuits.</p></article>
+<article class="card"><div class="iconbox">⌁</div><h3 data-en="Exponential progress" data-ar="تقدم أُسّي">Exponential progress</h3><p data-en="The key idea is doubling over time. Exponential growth can become enormous even when each step looks modest." data-ar="الفكرة الأساسية هي التضاعف مع مرور الوقت. يمكن للنمو الأُسّي أن يصبح هائلًا حتى لو بدت كل خطوة صغيرة.">The key idea is doubling over time. Exponential growth can become enormous even when each step looks modest.</p></article>
+<article class="card"><div class="iconbox">✧</div><h3 data-en="A trend, not magic" data-ar="اتجاه وليس سحرًا">A trend, not magic</h3><p data-en="Moore's Law is not a physical law or a guaranteed schedule. It describes an industry trend that depends on engineering, investment, and economics." data-ar="قانون مور ليس قانونًا فيزيائيًا ولا جدولًا مضمونًا. إنه يصف اتجاهًا صناعيًا يعتمد على الهندسة والاستثمار والاقتصاد.">Moore's Law is not a physical law or a guaranteed schedule. It describes an industry trend that depends on engineering, investment, and economics.</p></article></div></div></section>
+<section id="timeline"><div class="wrap"><div class="sectionhead"><div class="kicker" data-en="02 / A BRIEF HISTORY" data-ar="٠٢ / لمحة تاريخية">02 / A BRIEF HISTORY</div><h2 data-en-html="From a bold idea to <span class='gradient'>a global race.</span>" data-ar-html="من فكرة جريئة إلى <span class='gradient'>سباق عالمي.</span>">From a bold idea to <span class="gradient">a global race.</span></h2><p data-en="The prediction changed over time as technology advanced. Here are a few important milestones in the story." data-ar="تغير التوقع مع تقدم التكنولوجيا. إليك بعض المحطات المهمة في هذه الرحلة.">The prediction changed over time as technology advanced. Here are a few important milestones in the story.</p></div>
+<div class="timeline"><article class="timecard"><div class="year">1965</div><h3 data-en="The first observation" data-ar="الملاحظة الأولى">The first observation</h3><p data-en="Gordon Moore described the rapid growth in components on integrated circuits and projected continued progress." data-ar="وصف جوردون مور النمو السريع في مكونات الدوائر المتكاملة وتوقع استمرار التقدم.">Gordon Moore described the rapid growth in components on integrated circuits and projected continued progress.</p></article>
+<article class="timecard"><div class="year">1975</div><h3 data-en="A revised pace" data-ar="وتيرة معدّلة">A revised pace</h3><p data-en="Moore updated his projection, suggesting roughly a doubling about every two years as complexity and cost evolved." data-ar="عدّل مور توقعه، مشيرًا إلى تضاعف تقريبي كل عامين مع تغير التعقيد والتكلفة.">Moore updated his projection, suggesting roughly a doubling about every two years as complexity and cost evolved.</p></article>
+<article class="timecard"><div class="year">2000s</div><h3 data-en="The multi-core era" data-ar="عصر المعالجات متعددة الأنوية">The multi-core era</h3><p data-en="As power and heat became major challenges, performance gains increasingly came from parallel processing and architecture." data-ar="مع تحول الطاقة والحرارة إلى تحديات كبيرة، أصبح تحسين الأداء يعتمد أكثر على المعالجة المتوازية وتصميم المعمارية.">As power and heat became major challenges, performance gains increasingly came from parallel processing and architecture.</p></article>
+<article class="timecard"><div class="year">Today</div><h3 data-en="Beyond shrinking" data-ar="ما بعد التصغير">Beyond shrinking</h3><p data-en="Chiplets, advanced packaging, specialized processors, and new materials help push computing forward." data-ar="تساعد الشرائح الصغيرة المتخصصة والتغليف المتقدم والمعالجات المتخصصة والمواد الجديدة في دفع الحوسبة إلى الأمام.">Chiplets, advanced packaging, specialized processors, and new materials help push computing forward.</p></article></div></div></section>
+<section id="simulator"><div class="wrap"><div class="sectionhead"><div class="kicker" data-en="03 / INTERACTIVE LAB" data-ar="٠٣ / مختبر تفاعلي">03 / INTERACTIVE LAB</div><h2 data-en-html="Feel the power of <span class='gradient'>doubling.</span>" data-ar-html="اكتشف قوة <span class='gradient'>التضاعف.</span>">Feel the power of <span class="gradient">doubling.</span></h2><p data-en="Change the starting value and the time span. This simple model illustrates exponential growth — it is not a historical chip-count database." data-ar="غيّر القيمة الابتدائية والفترة الزمنية. يوضح هذا النموذج البسيط النمو الأُسّي، وليس قاعدة بيانات تاريخية لأعداد ترانزستورات المعالجات.">Change the starting value and the time span. This simple model illustrates exponential growth — it is not a historical chip-count database.</p></div>
+<div class="lab"><div class="labbox"><h3 data-en="Growth simulator" data-ar="محاكي النمو">Growth simulator</h3><p data-en="Imagine a chip whose transistor count doubles at regular intervals." data-ar="تخيل شريحة يتضاعف عدد ترانزستوراتها على فترات منتظمة.">Imagine a chip whose transistor count doubles at regular intervals.</p><label for="startVal" data-en="Starting units" data-ar="القيمة الابتدائية">Starting units</label><input id="startVal" type="range" min="1" max="100" value="10"><div><span class="value" id="startText">10 units</span></div><label for="years" data-en="Time elapsed" data-ar="المدة الزمنية">Time elapsed</label><input id="years" type="range" min="1" max="10" value="6"><div><span class="value" id="yearsText">6 doubling periods</span></div><div class="result"><small data-en="Illustrative final value" data-ar="القيمة النهائية التوضيحية">Illustrative final value</small><strong id="resultNum">640</strong><span data-en="units" data-ar="وحدة">units</span></div></div>
+<div class="labbox"><h3 data-en="Exponential curve" data-ar="منحنى النمو الأُسّي">Exponential curve</h3><p data-en="Each step doubles the previous value. Notice how the bars accelerate upward." data-ar="كل خطوة تضاعف القيمة السابقة. لاحظ كيف تتسارع الأعمدة إلى الأعلى.">Each step doubles the previous value. Notice how the bars accelerate upward.</p><div class="chart" id="chart"></div><div class="chartlabels"><span data-en="Start" data-ar="البداية">Start</span><span data-en="Over time →" data-ar="مع الوقت ←">Over time →</span></div><div class="note" data-en="Simplified illustration. Real-world chip development is affected by many technical and economic factors." data-ar="رسم توضيحي مبسط. يتأثر تطوير الشرائح في الواقع بعوامل تقنية واقتصادية عديدة.">Simplified illustration. Real-world chip development is affected by many technical and economic factors.</div></div></div></div></section>
+<section id="impact"><div class="wrap"><div class="sectionhead"><div class="kicker" data-en="04 / THE IMPACT" data-ar="٠٤ / التأثير">04 / THE IMPACT</div><h2 data-en-html="The invisible engine behind <span class='gradient'>everyday life.</span>" data-ar-html="المحرك الخفي وراء <span class='gradient'>حياتنا اليومية.</span>">The invisible engine behind <span class="gradient">everyday life.</span></h2><p data-en="Smaller, more capable chips helped make computing widespread — from research labs to devices we carry every day." data-ar="ساعدت الشرائح الأصغر والأكثر قدرة على انتشار الحوسبة، من مختبرات الأبحاث إلى الأجهزة التي نحملها يوميًا.">Smaller, more capable chips helped make computing widespread — from research labs to devices we carry every day.</p></div>
+<div class="split"><div><div class="feature"><div class="iconbox">▣</div><div><h3 data-en="Personal computers" data-ar="الحواسيب الشخصية">Personal computers</h3><p data-en="Computing power moved from large specialized machines into homes, schools, and workplaces." data-ar="انتقلت قوة الحوسبة من الأجهزة الكبيرة المتخصصة إلى المنازل والمدارس وأماكن العمل.">Computing power moved from large specialized machines into homes, schools, and workplaces.</p></div></div><div class="feature"><div class="iconbox">▤</div><div><h3 data-en="Smartphones" data-ar="الهواتف الذكية">Smartphones</h3><p data-en="Powerful compact processors combine communication, cameras, navigation, and computing in one device." data-ar="تجمع المعالجات المدمجة القوية الاتصالات والكاميرات والملاحة والحوسبة في جهاز واحد.">Powerful compact processors combine communication, cameras, navigation, and computing in one device.</p></div></div><div class="feature"><div class="iconbox">✦</div><div><h3 data-en="Artificial intelligence" data-ar="الذكاء الاصطناعي">Artificial intelligence</h3><p data-en="Modern AI relies on massive computation, specialized hardware, and efficient ways to move data." data-ar="يعتمد الذكاء الاصطناعي الحديث على حسابات ضخمة وعتاد متخصص وطرق فعالة لنقل البيانات.">Modern AI relies on massive computation, specialized hardware, and efficient ways to move data.</p></div></div></div>
+<div class="quote" data-en-html="Progress in computing isn't just about making chips smaller. It's about making <span>new possibilities real.</span>" data-ar-html="تقدم الحوسبة لا يعني فقط تصغير الشرائح، بل يعني تحويل <span>إمكانات جديدة إلى واقع.</span>">Progress in computing isn't just about making chips smaller. It's about making <span>new possibilities real.</span></div></div></div></section>
+<section id="future"><div class="wrap"><div class="sectionhead"><div class="kicker" data-en="05 / LIMITS & THE FUTURE" data-ar="٠٥ / الحدود والمستقبل">05 / LIMITS & THE FUTURE</div><h2 data-en-html="The next chapter is <span class='gradient'>being engineered.</span>" data-ar-html="الفصل القادم <span class='gradient'>يجري تصميمه الآن.</span>">The next chapter is <span class="gradient">being engineered.</span></h2><p data-en="Keeping progress going is harder than simply shrinking transistors. Engineers are exploring new ways to build, connect, and specialize computing systems." data-ar="استمرار التقدم أصعب من مجرد تصغير الترانزستورات. يستكشف المهندسون طرقًا جديدة لبناء أنظمة الحوسبة وربطها وتخصيصها.">Keeping progress going is harder than simply shrinking transistors. Engineers are exploring new ways to build, connect, and specialize computing systems.</p></div>
+<div class="grid3"><article class="card"><div class="iconbox">⌗</div><h3 data-en="Physical limits" data-ar="حدود فيزيائية">Physical limits</h3><p data-en="At extremely small scales, quantum effects, heat, leakage, and manufacturing variation become harder to manage." data-ar="عند المقاييس الصغيرة جدًا، تصبح التأثيرات الكمية والحرارة وتسرب التيار وتفاوت التصنيع أصعب في التحكم.">At extremely small scales, quantum effects, heat, leakage, and manufacturing variation become harder to manage.</p></article><article class="card"><div class="iconbox">▧</div><h3 data-en="Advanced packaging" data-ar="التغليف المتقدم">Advanced packaging</h3><p data-en="Combining multiple chiplets can improve system design, yield, and specialization instead of relying on one giant chip." data-ar="يمكن أن يؤدي دمج عدة شرائح صغيرة إلى تحسين تصميم النظام وكفاءة التصنيع والتخصص بدل الاعتماد على شريحة عملاقة واحدة.">Combining multiple chiplets can improve system design, yield, and specialization instead of relying on one giant chip.</p></article><article class="card"><div class="iconbox">⚡</div><h3 data-en="Efficiency matters" data-ar="الكفاءة أصبحت أساسية">Efficiency matters</h3><p data-en="Future progress also means more useful work per watt, smarter architectures, and better software — not only more transistors." data-ar="يعني التقدم مستقبلًا أيضًا إنجاز عمل أكبر لكل وحدة طاقة، ومعماريات أذكى وبرمجيات أفضل، وليس مجرد زيادة الترانزستورات.">Future progress also means more useful work per watt, smarter architectures, and better software — not only more transistors.</p></article></div></div></section>
+<section id="faq"><div class="wrap"><div class="sectionhead"><div class="kicker" data-en="06 / QUICK QUESTIONS" data-ar="٠٦ / أسئلة سريعة">06 / QUICK QUESTIONS</div><h2 data-en-html="Curiosity, <span class='gradient'>answered.</span>" data-ar-html="أسئلة وفضول.. <span class='gradient'>وإجابات.</span>">Curiosity, <span class="gradient">answered.</span></h2></div><div class="faq">
+<details><summary data-en="Is Moore's Law a law of physics?" data-ar="هل قانون مور قانون فيزيائي؟">Is Moore's Law a law of physics?</summary><p data-en="No. It is an industry observation and projection about the pace of integrated-circuit development, not a fundamental law of nature." data-ar="لا. إنه ملاحظة وتوقع صناعيان بشأن وتيرة تطور الدوائر المتكاملة، وليس قانونًا أساسيًا من قوانين الطبيعة.">No. It is an industry observation and projection about the pace of integrated-circuit development, not a fundamental law of nature.</p></details>
+<details><summary data-en="Does it mean computers become twice as fast every two years?" data-ar="هل يعني أن الحواسيب تصبح أسرع مرتين كل عامين؟">Does it mean computers become twice as fast every two years?</summary><p data-en="Not necessarily. Transistor density, performance, energy use, and cost are different measures. Real performance depends on chip design, software, memory, and workload." data-ar="ليس بالضرورة. كثافة الترانزستورات والأداء واستهلاك الطاقة والتكلفة مقاييس مختلفة. يعتمد الأداء الفعلي على تصميم الشريحة والبرمجيات والذاكرة وطبيعة المهمة.">Not necessarily. Transistor density, performance, energy use, and cost are different measures. Real performance depends on chip design, software, memory, and workload.</p></details>
+<details><summary data-en="Is Moore's Law still continuing?" data-ar="هل لا يزال قانون مور مستمرًا؟">Is Moore's Law still continuing?</summary><p data-en="The original pace is no longer a simple, dependable rule. Progress continues through a mix of transistor scaling, new architectures, packaging, and specialized chips." data-ar="لم تعد الوتيرة الأصلية قاعدة بسيطة يمكن الاعتماد عليها. يستمر التقدم عبر مزيج من تصغير الترانزستورات والمعماريات الجديدة والتغليف والمعالجات المتخصصة.">The original pace is no longer a simple, dependable rule. Progress continues through a mix of transistor scaling, new architectures, packaging, and specialized chips.</p></details>
+<details><summary data-en="Why does it matter to everyday people?" data-ar="لماذا يهم الناس في حياتهم اليومية؟">Why does it matter to everyday people?</summary><p data-en="It helps explain how digital devices became smaller, more capable, and more accessible — and why technology keeps changing." data-ar="يساعد في تفسير كيف أصبحت الأجهزة الرقمية أصغر وأكثر قدرة وأسهل في الوصول إليها، ولماذا تستمر التكنولوجيا في التغير.">It helps explain how digital devices became smaller, more capable, and more accessible — and why technology keeps changing.</p></details>
+</div></div></section>
+<section id="team"><div class="wrap"><div class="sectionhead"><div class="kicker" data-en="07 / THE PEOPLE BEHIND THE PROJECT" data-ar="٠٧ / الأشخاص وراء المشروع">07 / THE PEOPLE BEHIND THE PROJECT</div><h2 data-en-html="Five minds. One <span class='gradient'>shared mission.</span>" data-ar-html="خمسة عقول. <span class='gradient'>هدف واحد.</span>">Five minds. One <span class="gradient">shared mission.</span></h2><p data-en="Meet the student team behind this Moore's Law project and its website." data-ar="تعرّف على فريق الطلاب وراء مشروع قانون مور وموقعه الإلكتروني.">Meet the student team behind this Moore's Law project and its website.</p></div>
+<div class="teamgrid">
+<div class="member creator"><div class="avatar">ع</div><div class="creatorTag" data-en="TEAM MEMBER · WEBSITE CREATOR" data-ar="عضو بالفريق · منشئ الموقع">TEAM MEMBER · WEBSITE CREATOR</div><h3>عمر طه فايد عبد السلام</h3><p data-en="Website design & development" data-ar="تصميم وتطوير الموقع">Website design & development</p></div>
+<div class="member"><div class="avatar">إ</div><h3>ابراهيم ايمن ابراهيم ابوالعزم</h3><p data-en="Project team member" data-ar="عضو فريق المشروع">Project team member</p></div>
+<div class="member"><div class="avatar">ك</div><h3>كريم حسن نبيل محمد</h3><p data-en="Project team member" data-ar="عضو فريق المشروع">Project team member</p></div>
+<div class="member"><div class="avatar">م</div><h3>مهند فؤاد عبد الحكيم عبد الخالق</h3><p data-en="Project team member" data-ar="عضو فريق المشروع">Project team member</p></div>
+<div class="member"><div class="avatar">م</div><h3>محمد عمرو محمد محمود</h3><p data-en="Project team member" data-ar="عضو فريق المشروع">Project team member</p></div>
+</div><p class="note" style="margin-top:20px" data-en="Student project website • Educational overview • Content will expand as the team's research develops." data-ar="موقع مشروع طلابي • نظرة تعليمية عامة • سيتوسع المحتوى مع تطور بحث الفريق.">Student project website • Educational overview • Content will expand as the team's research develops.</p></div></section>
+</main>
+<footer><div class="wrap footinner"><a class="brand" href="#home"><span class="brandmark">M</span> MOORE<span class="gradient">.LAB</span></a><p data-en="Exploring the idea that helped shape the digital world." data-ar="نستكشف الفكرة التي ساهمت في تشكيل العالم الرقمي.">Exploring the idea that helped shape the digital world.</p><span>© 2026 Moore's Law Project</span></div></footer>
+<button class="backtop" id="backtop" aria-label="Back to top">↑</button>
+<script>
+const langBtn=document.getElementById('langBtn');
+let lang='en';
+function setLang(next){
+ lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.textContent=el.dataset[lang]});
+ document.querySelectorAll('[data-en-html][data-ar-html]').forEach(el=>{el.innerHTML=el.dataset[lang+'Html']});
+ langBtn.textContent=lang==='en'?'عربي':'English';
+ document.title=lang==='en'?"Moore's Law | The Engine Behind the Digital Age":"قانون مور | محرك العصر الرقمي";
+}
+langBtn.addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));
+const menuBtn=document.getElementById('menuBtn'),navlinks=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>navlinks.classList.toggle('open'));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+const start=document.getElementById('startVal'),years=document.getElementById('years'),chart=document.getElementById('chart');
+function update(){
+ const s=Number(start.value),n=Number(years.value),final=s*Math.pow(2,n);
+ document.getElementById('startText').textContent=s+(lang==='en'?' units':' وحدة');
+ document.getElementById('yearsText').textContent=n+(lang==='en'?' doubling periods':' فترة تضاعف');
+ document.getElementById('resultNum').textContent=final.toLocaleString();
+ chart.innerHTML='';
+ for(let i=0;i<=n;i++){let b=document.createElement('div');b.className='bar';b.style.height=(Math.max(3,Math.pow(2,i)/Math.pow(2,n)*100))+'%';b.title=(s*Math.pow(2,i)).toLocaleString();chart.appendChild(b)}
+}
+start.addEventListener('input',update);years.addEventListener('input',update);update();
+document.getElementById('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
