@@ -3,346 +3,1041 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moore's Law | Beyond Limits</title>
+<meta name="description" content="Explore Moore's Law, the history of computing, transistor growth, modern processors, and the future of technology.">
+<title>Moore's Law | The Future of Computing</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-font-family:Arial,sans-serif;
-background:#080019;color:white;line-height:1.7;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #080b18;
+    --card: #111831;
+    --blue: #42b9ff;
+    --purple: #9b75ff;
+    --cyan: #00f0ff;
+    --text: #f2f5ff;
+    --muted: #a3afca;
+    --border: rgba(120,160,255,.16);
 }
-nav{
-position:sticky;top:0;z-index:20;
-display:flex;justify-content:space-between;align-items:center;
-padding:16px 6%;background:#10002bee;
-border-bottom:1px solid #ffffff25;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
-.logo{font-size:21px;font-weight:bold;color:#00f5ff}
-nav a{color:white;text-decoration:none;margin:0 7px;font-size:12px}
-nav a:hover{color:#00f5ff}
-.hero{
-min-height:570px;padding:110px 20px 80px;
-text-align:center;display:flex;flex-direction:column;
-align-items:center;justify-content:center;
-background:radial-gradient(ellipse at center,#32106a,#080019 70%);
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
 }
-.tag{color:#ff4dcb;letter-spacing:4px;font-size:12px}
-h1{font-size:52px;line-height:1.2;margin:20px 0}
-h1 span{color:#00f5ff;text-shadow:0 0 25px #00f5ff}
-.intro{max-width:680px;color:#d8d5ff;font-size:17px}
-.btn{
-display:inline-block;margin-top:30px;padding:13px 30px;
-background:linear-gradient(90deg,#7b2ff7,#00c6ff);
-border-radius:30px;color:white;text-decoration:none;font-weight:bold;
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
-.section{padding:70px 20px;text-align:center}
-.section-title{font-size:30px;color:#ff4dcb;margin-bottom:12px}
-.subtitle{max-width:720px;margin:0 auto 35px;color:#c9c2e8}
-.card{
-max-width:850px;margin:22px auto;padding:27px;
-text-align:left;background:#ffffff0d;
-border:1px solid #8b5cf6;border-radius:18px;
-transition:.3s;
+
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
-.card:hover{transform:translateY(-5px);box-shadow:0 0 22px #7b2ff755}
-.card h3{color:#00f5ff;margin-bottom:10px}
-.card p{color:#e0d7ff}
-.grid{
-max-width:900px;margin:auto;
-display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
 }
-.stat{
-padding:25px;border-radius:18px;
-background:#ffffff10;border:1px solid #00c6ff55;
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(50,100,255,.15), transparent 40%),
+        radial-gradient(ellipse at 85% 30%, rgba(150,60,255,.13), transparent 40%),
+        radial-gradient(ellipse at 50% 85%, rgba(0,220,255,.07), transparent 45%);
 }
-.stat strong{display:block;font-size:27px;color:#00f5ff}
-.stat span{font-size:13px;color:#d8d5ff}
-.timeline{max-width:800px;margin:auto}
-.event{
-text-align:left;padding:23px;margin:20px 0;
-border-left:4px solid #00f5ff;
-background:#ffffff10;border-radius:12px;
+
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .15;
+    background-image:
+        linear-gradient(rgba(100,150,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100,150,255,.08) 1px, transparent 1px);
+    background-size: 50px 50px;
 }
-.event h3{color:#00f5ff}
-.chart{
-max-width:800px;margin:25px auto;padding:25px;
-background:#ffffff10;border:1px solid #8b5cf6;border-radius:18px;
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,24,.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
 }
-.chart-row{display:flex;align-items:center;gap:10px;margin:15px 0}
-.chart-label{width:65px;color:#00f5ff;text-align:left;font-size:13px}
-.bar-bg{flex:1;height:19px;background:#ffffff18;border-radius:20px;overflow:hidden}
-.bar{
-height:100%;border-radius:20px;
-background:linear-gradient(90deg,#7b2ff7,#00f5ff);
-transition:width .4s;
+
+.nav-inner {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
-.control{
-max-width:700px;margin:25px auto;padding:25px;
-background:#ffffff10;border:1px solid #8b5cf6;border-radius:18px;
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    white-space: nowrap;
 }
-input[type=range]{width:100%;accent-color:#00f5ff;margin:20px 0}
-.result{font-size:28px;color:#00f5ff;font-weight:bold}
-.small{font-size:12px;color:#aaa}
-.team{
-max-width:950px;margin:auto;
-display:grid;grid-template-columns:repeat(2,1fr);gap:15px;
+
+.logo span {
+    color: var(--cyan);
 }
-.member{
-padding:23px;background:#ffffff10;
-border:1px solid #8b5cf6;border-radius:15px;
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
 }
-.member h3{color:#00f5ff;font-size:16px}
-.member span{font-size:12px;color:#c8c2e8}
-.source a{color:#00f5ff;text-decoration:none}
-.source a:hover{text-decoration:underline}
-footer{text-align:center;padding:35px;color:#aaa;border-top:1px solid #ffffff25}
-.reveal{animation:show 1s ease both}
-@keyframes show{
-from{opacity:0;transform:translateY(25px)}
-to{opacity:1;transform:translateY(0)}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: .3s;
 }
-@media(max-width:650px){
-h1{font-size:38px}
-nav{flex-direction:column;gap:10px}
-nav div:last-child{display:flex;flex-wrap:wrap;justify-content:center}
-nav a{margin:3px}
-.grid,.team{grid-template-columns:1fr 1fr}
-.section-title{font-size:25px}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 22px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 90px 0 110px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    border: 1px solid rgba(0,240,255,.28);
+    background: rgba(0,240,255,.06);
+    color: var(--cyan);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #43caff, #8b72ff, #ed8bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 580px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    color: #080b18;
+    background: linear-gradient(100deg, #45d1ff, #8d8bff);
+    box-shadow: 0 0 25px rgba(65,180,255,.18);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(65,180,255,.35);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.03);
+}
+
+.btn-secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+/* CHIP */
+
+.chip-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+}
+
+.chip {
+    width: min(300px, 75vw);
+    aspect-ratio: 1;
+    position: relative;
+    border-radius: 35px;
+    border: 1px solid rgba(0,240,255,.45);
+    background: linear-gradient(135deg, #192855, #140a32);
+    box-shadow:
+        0 0 50px rgba(0,190,255,.16),
+        inset 0 0 40px rgba(80,120,255,.12);
+    transform: rotate(-8deg);
+    animation: float 5s ease-in-out infinite;
+}
+
+.chip::before {
+    content: "";
+    position: absolute;
+    inset: 17px;
+    border: 1px solid rgba(0,240,255,.2);
+    border-radius: 22px;
+}
+
+.chip-core {
+    position: absolute;
+    inset: 65px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #174c88, #522a98, #132c61);
+    border: 1px solid #67eaff;
+    box-shadow: 0 0 35px rgba(0,220,255,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.chip-core strong {
+    font-size: 30px;
+    color: white;
+}
+
+.chip-core small {
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.chip-label {
+    position: absolute;
+    bottom: 15px;
+    right: 0;
+    font-size: 12px;
+    color: var(--cyan);
+    background: #10172c;
+    border: 1px solid var(--border);
+    padding: 9px 15px;
+    border-radius: 10px;
+}
+
+@keyframes float {
+    0%,100% { transform: rotate(-8deg) translateY(0); }
+    50% { transform: rotate(-5deg) translateY(-15px); }
+}
+
+/* SECTIONS */
+
+section {
+    padding: 100px 0;
+    scroll-margin-top: 80px;
+}
+
+.section-head {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+}
+
+.section-tag {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.section-head h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.section-head p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, #141d39, #0c1123);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(0,240,255,.45);
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.icon {
+    width: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: linear-gradient(135deg, rgba(0,240,255,.12), rgba(155,117,255,.15));
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-bottom: 23px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.number {
+    display: block;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+/* LAW */
+
+.law-panel {
+    background: linear-gradient(135deg, #111d3c, #171032);
+    border: 1px solid rgba(120,150,255,.25);
+    border-radius: 28px;
+    padding: 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.law-panel h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.law-panel p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.formula {
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(0,0,0,.25);
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.formula strong {
+    font-size: clamp(25px,4vw,40px);
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 15px;
+}
+
+.formula small {
+    color: var(--muted);
+}
+
+/* TIMELINE */
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    width: 2px;
+    background: linear-gradient(var(--cyan), var(--purple), transparent);
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 40px 60px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--cyan);
+    box-shadow: 0 0 15px rgba(0,240,255,.3);
+}
+
+.year {
+    color: var(--cyan);
+    font-weight: 900;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.timeline-item h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CHART */
+
+.chart-card {
+    background: linear-gradient(145deg, #101831, #0b1022);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 35px;
+}
+
+.chart-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.chart-title h3 {
+    font-size: 21px;
+}
+
+.chart-title span {
+    color: var(--cyan);
+    font-size: 12px;
+}
+
+.chart {
+    height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 20px 5px 0;
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    background: repeating-linear-gradient(
+        to top,
+        transparent 0,
+        transparent 49px,
+        rgba(130,160,255,.08) 50px
+    );
+}
+
+.bar-group {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex: 1;
+}
+
+.bar {
+    width: 75%;
+    max-width: 65px;
+    min-height: 5px;
+    border-radius: 7px 7px 0 0;
+    background: linear-gradient(to top, #5845c9, #42cfff);
+    box-shadow: 0 0 20px rgba(0,200,255,.13);
+}
+
+.bar-group span {
+    color: var(--muted);
+    font-size: 11px;
+    padding-bottom: 8px;
+}
+
+/* CALCULATOR */
+
+.calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.calc-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 30px;
+}
+
+.calc-box h3 {
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.calc-box p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.calc-box label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.calc-box input {
+    width: 100%;
+    padding: 13px;
+    background: #080d1c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.calc-box input:focus {
+    border-color: var(--cyan);
+}
+
+.calc-result {
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(0,240,255,.08), rgba(155,117,255,.1));
+    border: 1px solid var(--border);
+}
+
+.calc-result span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.calc-result strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 30px;
+    margin-top: 5px;
+}
+
+/* IMPACT */
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.impact-card {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(140deg, #121b36, #0b1021);
+}
+
+.impact-card h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.impact-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* LIMITS */
+
+.warning-panel {
+    border: 1px solid rgba(255,180,70,.25);
+    background: linear-gradient(135deg, rgba(255,150,30,.07), rgba(155,117,255,.05));
+    border-radius: 25px;
+    padding: 40px;
+}
+
+.warning-panel h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #ffd18a;
+}
+
+.warning-panel p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.warning-panel ul {
+    padding-left: 22px;
+    color: var(--muted);
+}
+
+.warning-panel li {
+    margin-bottom: 10px;
+}
+
+/* FUTURE */
+
+.future-box {
+    text-align: center;
+    padding: 65px 40px;
+    background:
+        radial-gradient(ellipse at center, rgba(100,60,255,.18), transparent 65%),
+        linear-gradient(135deg, #111b38, #120e28);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+}
+
+.future-box h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 20px;
+}
+
+.future-box p {
+    max-width: 750px;
+    margin: 0 auto 25px;
+    color: var(--muted);
+}
+
+/* FAQ */
+
+.faq {
+    max-width: 850px;
+    margin: auto;
+}
+
+details {
+    border: 1px solid var(--border);
+    background: rgba(17,24,49,.75);
+    border-radius: 15px;
+    padding: 22px 25px;
+    margin-bottom: 15px;
+}
+
+summary {
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+details p {
+    color: var(--muted);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 50px 0 25px;
+    border-top: 1px solid var(--border);
+    background: rgba(5,8,18,.5);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.footer-top p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 400px;
+    margin-top: 10px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: var(--cyan);
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: #75809c;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .chip-box {
+        min-height: 330px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .law-panel {
+        grid-template-columns: 1fr;
+        padding: 35px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 650px) {
+    .nav-inner {
+        min-height: 65px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: #0b1020;
+        padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .cards,
+    .impact-grid,
+    .calculator {
+        grid-template-columns: 1fr;
+    }
+
+    .law-panel {
+        padding: 25px;
+    }
+
+    .chart-card {
+        padding: 20px;
+    }
+
+    .chart {
+        height: 220px;
+        gap: 5px;
+    }
+
+    .bar-group span {
+        font-size: 9px;
+    }
+
+    .warning-panel {
+        padding: 25px;
+    }
+
+    .future-box {
+        padding: 45px 25px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div class="grid-bg"></div>
+
+<!-- NAVIGATION -->
+
 <nav>
-<div class="logo">MOORE'S LAW</div>
-<div>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#history">History</a>
-<a href="#science">Science</a>
-<a href="#future">Future</a>
-<a href="#team">Team</a>
-</div>
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+            MOORE<span>'S</span> LAW
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#history">History</a>
+            <a href="#growth">Growth</a>
+            <a href="#calculator">Simulator</a>
+            <a href="#impact">Impact</a>
+            <a href="#limits">Limits</a>
+            <a href="#faq">FAQ</a>
+        </div>
+
+    </div>
 </nav>
 
-<header class="hero reveal" id="home">
-<div class="tag">ENGINEERING • TECHNOLOGY • INNOVATION</div>
-<h1>BEYOND<br><span>MOORE'S LAW</span></h1>
-<p class="intro">
-Explore the observation that transformed the semiconductor
-industry and influenced the evolution of modern computing.
-</p>
-<a class="btn" href="#about">Discover The Story</a>
+<!-- HERO -->
+
+<header class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="dot"></span>
+                EXPLORING THE FUTURE OF COMPUTING
+            </div>
+
+            <h1>
+                A Small Chip.<br>
+                <span class="gradient-text">A Huge Future.</span>
+            </h1>
+
+            <p>
+                Discover Moore's Law and the remarkable idea that helped shape
+                the modern digital world. Explore how computing power grew,
+                why it matters, and what may come next.
+            </p>
+
+            <div class="buttons">
+                <a href="#about" class="btn btn-primary">Explore the Law ↗</a>
+                <a href="#history" class="btn btn-secondary">Discover Its History</a>
+            </div>
+
+        </div>
+
+        <div class="chip-box">
+            <div class="chip">
+                <div class="chip-core">
+                    <strong>2×</strong>
+                    <small>COMPUTING</small>
+                    <small>GROWTH</small>
+                </div>
+            </div>
+            <div class="chip-label">Inside the Digital Revolution</div>
+        </div>
+
+    </div>
 </header>
 
-<section class="section" id="about">
-<h2 class="section-title">What Is Moore's Law?</h2>
-<p class="subtitle">A prediction that helped shape the modern digital world.</p>
+<!-- ABOUT -->
 
-<div class="card">
-<h3>The Main Concept</h3>
-<p>
-Moore's Law is an observation made by Gordon Moore in 1965.
-It described the rapid increase in the number of components
-on integrated circuits over time. In 1975, Moore revised
-his expectation to approximately doubling every two years.
-</p>
-</div>
+<section id="about">
+    <div class="container">
 
-<div class="grid">
-<div class="stat"><strong>1965</strong><span>Original observation</span></div>
-<div class="stat"><strong>~2 Years</strong><span>Commonly cited doubling period</span></div>
-</div>
-</section>
+        <div class="section-head">
+            <div class="section-tag">01 / THE BIG IDEA</div>
+            <h2>What Is <span class="gradient-text">Moore's Law?</span></h2>
+            <p>
+                An observation about the growth of computing technology
+                that became one of the most influential ideas in the
+                semiconductor industry.
+            </p>
+        </div>
 
-<section class="section" id="history">
-<h2 class="section-title">The History</h2>
-<p class="subtitle">Important milestones in the development of Moore's Law.</p>
+        <div class="law-panel">
 
-<div class="timeline">
-<div class="event">
-<h3>1965 — The Beginning</h3>
-<p>Gordon Moore published "Cramming More Components onto Integrated Circuits", describing the growth of integrated circuit complexity.</p>
-</div>
-<div class="event">
-<h3>1975 — A Revised Prediction</h3>
-<p>Moore revised the expected rate of growth to approximately a doubling every two years.</p>
-</div>
-<div class="event">
-<h3>Modern Era — New Challenges</h3>
-<p>Chip designers continue to innovate as physical and economic challenges make further progress more complex.</p>
-</div>
-</div>
-</section>
+            <div>
+                <h3>A Prediction That Changed Technology</h3>
 
-<section class="section" id="science">
-<h2 class="section-title">The Science Behind It</h2>
-<p class="subtitle">Understanding the tiny components inside modern electronics.</p>
+                <p>
+                    In 1965, Gordon Moore observed that the number of
+                    components on an integrated circuit was growing rapidly.
+                </p>
 
-<div class="card">
-<h3>01. The Transistor</h3>
-<p>A transistor is a semiconductor device used to control or amplify electrical signals. Modern processors contain billions of transistors.</p>
-</div>
+                <p>
+                    He predicted that this growth could continue for years,
+                    allowing computers to become more powerful and
+                    cost-effective over time.
+                </p>
 
-<div class="card">
-<h3>02. Integrated Circuits</h3>
-<p>An integrated circuit is a small chip containing interconnected electronic components, including transistors.</p>
-</div>
+                <p>
+                    His original prediction was later commonly described
+                    as a doubling of transistor counts about every two years.
+                </p>
+            </div>
 
-<div class="card">
-<h3>03. Semiconductor Materials</h3>
-<p>Semiconductors, especially silicon, are materials whose electrical properties can be controlled. They are fundamental to modern electronic devices.</p>
-</div>
+            <div class="formula">
+                <strong>2<sup>n</sup></strong>
+                <small>
+                    A simplified model of exponential growth.<br>
+                    n represents the number of doubling periods.
+                </small>
+            </div>
 
-<div class="card">
-<h3>04. Why More Transistors?</h3>
-<p>More transistors can enable additional functions and more complex designs. However, transistor count alone does not determine processor speed or overall performance.</p>
-</div>
-</section>
+        </div>
 
-<section class="section">
-<h2 class="section-title">Exponential Growth</h2>
-<p class="subtitle">A mathematical explanation of repeated doubling.</p>
+        <div class="cards" style="margin-top:25px;">
 
-<div class="card">
-<h3>The Mathematical Formula</h3>
-<p style="font-size:25px;text-align:center;color:#00f5ff;margin:15px">
-N = N₀ × 2ⁿ
-</p>
-<p>N₀ represents the starting quantity, and n represents the number of doubling periods.</p>
-</div>
+            <div class="card">
+                <div class="icon">🔬</div>
+                <h3>More Transistors</h3>
+                <p>
+                    More transistors can be placed on a chip as
+                    manufacturing technology improves.
+                </p>
+            </div>
 
-<div class="control">
-<h3>Try The Growth Simulator</h3>
-<input type="range" id="period" min="0" max="10" value="4" oninput="updateChart()">
-<p>Doubling periods: <strong id="periodText">4</strong></p>
-<div class="result" id="result">16×</div>
-<p class="small">Starting quantity = 1</p>
-<div class="chart" id="chart"></div>
-</div>
-</section>
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>More Computing Potential</h3>
+                <p>
+                    Greater transistor density can help processors
+                    perform more complex tasks.
+                </p>
+            </div>
 
-<section class="section">
-<h2 class="section-title">The Challenges</h2>
-<p class="subtitle">Why does making smaller chips become increasingly difficult?</p>
-
-<div class="card">
-<h3>Physical Limitations</h3>
-<p>At very small dimensions, quantum effects such as tunneling can affect transistor behavior.</p>
-</div>
-<div class="card">
-<h3>Heat & Energy</h3>
-<p>Power consumption and heat management are important challenges in advanced chip design.</p>
-</div>
-<div class="card">
-<h3>Manufacturing Complexity</h3>
-<p>Advanced semiconductor manufacturing requires sophisticated equipment, precise processes, and extensive research.</p>
-</div>
-<div class="card">
-<h3>Economic Costs</h3>
-<p>Developing and building advanced manufacturing facilities requires major investment.</p>
-</div>
-</section>
-
-<section class="section" id="future">
-<h2 class="section-title">The Future Of Computing</h2>
-
-<div class="card">
-<h3>New Materials</h3>
-<p>Researchers investigate new semiconductor materials and structures to improve electronic devices.</p>
-</div>
-<div class="card">
-<h3>3D Integration</h3>
-<p>Three-dimensional integration connects chip layers or components to increase functionality and improve communication between them.</p>
-</div>
-<div class="card">
-<h3>Chiplet Architecture</h3>
-<p>Chiplet designs combine smaller specialized silicon components into a larger system.</p>
-</div>
-<div class="card">
-<h3>Beyond Moore's Law</h3>
-<p>Future computing progress will depend not only on transistor density, but also on architecture, software, specialized processors, and energy efficiency.</p>
-</div>
-</section>
-
-<section class="section" id="team">
-<h2 class="section-title">Meet Our Team</h2>
-<p class="subtitle">The students behind this research project.</p>
-
-<div class="team">
-<div class="member"><h3>Omar Taha Fayed Abdelsalam</h3><span>Research Team</span></div>
-<div class="member"><h3>Ibrahim Ayman Ibrahim Abouelazm</h3><span>Research Team</span></div>
-<div class="member"><h3>Kareem Hassan Nabil Mohamed</h3><span>Research Team</span></div>
-<div class="member"><h3>Mohannad Fouad Abdelhakim Abdelkhaleq</h3><span>Research Team</span></div>
-<div class="member"><h3>Mohamed Amr Mohamed Mahmoud</h3><span>Research Team</span></div>
-</div>
-</section>
-
-<section class="section" id="references">
-<h2 class="section-title">References & Sources</h2>
-<p class="subtitle">Explore original and educational scientific sources.</p>
-
-<div class="card source">
-<h3>01. Gordon Moore's Original Paper</h3>
-<p>Cramming More Components onto Integrated Circuits (1965).</p>
-<a href="https://download.intel.com/newsroom/2023/manufacturing/moores-law-electronics.pdf" target="_blank">Read Original Paper ↗</a>
-</div>
-
-<div class="card source">
-<h3>02. Intel — Moore's Law</h3>
-<p>History, explanation, and development of Moore's Law.</p>
-<a href="https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.html" target="_blank">Visit Intel ↗</a>
-</div>
-
-<div class="card source">
-<h3>03. Computer History Museum</h3>
-<p>Historical background and important milestones.</p>
-<a href="https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/" target="_blank">Explore the Museum ↗</a>
-</div>
-
-<div class="card source">
-<h3>04. IEEE</h3>
-<p>Academic publication about Moore's original article.</p>
-<a href="https://ieeexplore.ieee.org/abstract/document/4785860" target="_blank">Explore IEEE ↗</a>
-</div>
-</section>
-
-<footer>
-<h3 style="color:#00f5ff">BEYOND MOORE'S LAW</h3>
-<p>Engineering & Computer Science Research Project</p>
-<p>Designed by our student team</p>
-<p>2026</p>
-</footer>
-
-<script>
-function updateChart(){
-let n=Number(document.getElementById("period").value);
-let total=Math.pow(2,n);
-
-document.getElementById("periodText").textContent=n;
-document.getElementById("result").textContent=total.toLocaleString()+"×";
-
-let chart=document.getElementById("chart");
-chart.innerHTML="";
-
-for(let i=0;i<=n;i++){
-let value=Math.pow(2,i);
-let width=(value/total)*100;
-
-chart.innerHTML+=`
-<div class="chart-row">
-<span class="chart-label">Step ${i}</span>
-<div class="bar-bg">
-<div class="bar" style="width:${width}%"></div>
-</div>
-<span>${value}×</span>
-</div>`;
-}
-}
-updateChart();
-</script>
-
-</body>
-</html>
+            <div class="card">
+                <div class="icon
